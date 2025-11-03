@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.cell.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="co.edu.poli.actividad1.controlador.FormularioControlador"
+            prefWidth="650.0" prefHeight="480.0">
+
+    <children>
+
+        <!-- ================= CAMPOS DE ENTRADA ================= -->
+        <Label layoutX="40.0" layoutY="30.0" text="ID del Medicamento:" />
+        <TextField fx:id="txtId" layoutX="180.0" layoutY="25.0" prefWidth="180.0" promptText="Ej: M001" />
+
+        <Label layoutX="40.0" layoutY="70.0" text="Tratamiento:" />
+        <TextField fx:id="txtTratamiento" layoutX="180.0" layoutY="65.0" prefWidth="180.0" promptText="Nombre del tratamiento" />
+
+        <Label layoutX="40.0" layoutY="110.0" text="Inventario:" />
+        <TextField fx:id="txtInventario" layoutX="180.0" layoutY="105.0" prefWidth="180.0" promptText="Ej: 120.5" />
+
+        <Label layoutX="40.0" layoutY="150.0" text="Tipo de Medicamento:" />
+        <ComboBox fx:id="cmbTipo" layoutX="180.0" layoutY="145.0" prefWidth="180.0" promptText="Seleccione tipo" />
+
+        <!-- ================= BOTONES ================= -->
+        <Button fx:id="btnCrear" layoutX="400.0" layoutY="25.0" prefWidth="200.0" text="Crear Medicamento"
+                onAction="#crearMedicamento" />
+        <Button fx:id="btnActualizar" layoutX="400.0" layoutY="65.0" prefWidth="200.0" text="Actualizar Medicamento"
+                onAction="#actualizarMedicamento" />
+        <Button fx:id="btnEliminar" layoutX="400.0" layoutY="105.0" prefWidth="200.0" text="Eliminar Medicamento"
+                onAction="#eliminarMedicamento" />
+        <Button fx:id="btnGuardarArchivo" layoutX="400.0" layoutY="145.0" prefWidth="200.0" text="Guardar Archivo"
+                onAction="#guardarArchivo" />
+        <Button fx:id="btnCargarArchivo" layoutX="400.0" layoutY="185.0" prefWidth="200.0" text="Cargar Archivo"
+                onAction="#cargarArchivo" />
+
+        <!-- ================= TABLA ================= -->
+        <TableView fx:id="tblMedicamentos" layoutX="30.0" layoutY="240.0" prefWidth="590.0" prefHeight="200.0"
+                   onMousePressed="#seleccionarMedicamento">
+
+            <columns>
+                <TableColumn fx:id="colId" prefWidth="100.0" text="Código" />
+                <TableColumn fx:id="colTratamiento" prefWidth="160.0" text="Tratamiento" />
+                <TableColumn fx:id="colInventario" prefWidth="100.0" text="Inventario" />
+                <TableColumn fx:id="colTipo" prefWidth="130.0" text="Tipo" />
+            </columns>
+        </TableView>
+
+    </children>
+</AnchorPane>
